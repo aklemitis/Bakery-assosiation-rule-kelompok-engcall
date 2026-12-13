@@ -1,0 +1,127 @@
+Python 3.12.3 | pandas 3.0.6 | numpy 2.5.4 | mlxtend 0.25.0 | Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39
+
+======================================================================
+SKEMA: periode1  (periode1_clean.csv)
+======================================================================
+Transaksi: 2227 | Item unik: 68 | Rata-rata ukuran keranjang: 2.620
+
+HASIL GRID SEARCH:
+  min_support  min_confidence  min_count_transaksi  n_frequent_itemset  n_aturan  rata2_confidence  rata2_lift  maks_lift  n_aturan_A  n_aturan_B  retensi_internal
+       0.005             0.2                   12                 157        33             0.399       1.788      9.136          52          44             0.192
+       0.005             0.3                   12                 157        18             0.538       1.692      9.136          30          28             0.233
+       0.005             0.4                   12                 157        12             0.634       1.136      1.341          19          26             0.211
+       0.005             0.5                   12                 157        10             0.674       1.117      1.341          16          17             0.250
+       0.010             0.2                   23                  89        13             0.439       1.191      1.452          23          21             0.261
+       0.010             0.3                   23                  89         8             0.564       1.100      1.341          12          12             0.250
+       0.010             0.4                   23                  89         6             0.634       1.130      1.341           7          11             0.286
+       0.010             0.5                   23                  89         5             0.680       1.127      1.341           6           9             0.333
+       0.020             0.2                   45                  49         8             0.419       1.228      1.452          10           7             0.400
+       0.020             0.3                   45                  49         4             0.604       1.108      1.341           8           3             0.250
+       0.020             0.4                   45                  49         3             0.687       1.138      1.341           5           2             0.200
+       0.020             0.5                   45                  49         3             0.687       1.138      1.341           5           2             0.200
+       0.030             0.2                   67                  33         5             0.406       1.199      1.452           5           6             0.400
+       0.030             0.3                   67                  33         3             0.536       1.030      1.052           5           3             0.400
+       0.030             0.4                   67                  33         2             0.626       1.036      1.052           4           2             0.250
+       0.030             0.5                   67                  33         2             0.626       1.036      1.052           4           2             0.250
+
+>>> PARAMETER TERPILIH: min_support=0.01, min_confidence=0.2, lift>1.0 (13 aturan, retensi internal 0.26)
+
+UJI KEBENARAN (scratch = Apriori = FP-Growth): SEMUA IDENTIK
+Aturan final identik (Apriori vs FP-Growth): True
+
+ATURAN FINAL (urut lift):
+      antecedents consequents  support  confidence   lift
+       Medialuna      Pastry   0.0305      0.2159 1.4524
+          Pastry   Medialuna   0.0305      0.2054 1.4524
+Keeping It Local      Coffee   0.0229      0.8095 1.3414
+            Cake         Tea   0.0274      0.2687 1.3124
+            Soup         Tea   0.0112      0.2632 1.2852
+        Sandwich         Tea   0.0216      0.2412 1.1780
+         Tartine      Coffee   0.0130      0.6905 1.1441
+             Jam       Bread   0.0135      0.4000 1.1406
+           Toast      Coffee   0.0184      0.6508 1.0784
+       Medialuna      Coffee   0.0898      0.6349 1.0521
+   Hot chocolate      Coffee   0.0584      0.6161 1.0209
+          Pastry       Bread   0.0530      0.3565 1.0165
+    Scandinavian       Bread   0.0144      0.3516 1.0027
+
+BENCHMARK WAKTU & MEMORI ...
+  benchmark min_support=0.001 selesai
+  benchmark min_support=0.002 selesai
+  benchmark min_support=0.003 selesai
+  benchmark min_support=0.005 selesai
+  benchmark min_support=0.01 selesai
+  benchmark min_support=0.02 selesai
+  benchmark min_support=0.03 selesai
+algoritma    Apriori (mlxtend)  Apriori (scratch)  FP-Growth (mlxtend)  rasio_Apriori/FPGrowth
+min_support                                                                                   
+0.001                   21.344              9.927               14.421                    1.48
+0.002                   13.649              7.831               12.337                    1.11
+0.003                    9.391              6.683                9.842                    0.95
+0.005                    7.482              5.433               11.185                    0.67
+0.010                    5.680              5.912                9.313                    0.61
+0.020                    3.787              5.790                8.112                    0.47
+0.030                    3.120              5.287                7.084                    0.44 
+(satuan: milidetik)
+
+SKALABILITAS (data sintetis):
+  faktor  n_transaksi           algoritma  rata2_detik  std_detik
+      1         2227   Apriori (mlxtend)       0.0075     0.0003
+      1         2227 FP-Growth (mlxtend)       0.0105     0.0017
+      2         4454   Apriori (mlxtend)       0.0103     0.0012
+      2         4454 FP-Growth (mlxtend)       0.0152     0.0022
+      4         8908   Apriori (mlxtend)       0.0161     0.0007
+      4         8908 FP-Growth (mlxtend)       0.0236     0.0037
+      8        17816   Apriori (mlxtend)       0.0332     0.0040
+      8        17816 FP-Growth (mlxtend)       0.0505     0.0074
+     16        35632   Apriori (mlxtend)       0.1352     0.0151
+     16        35632 FP-Growth (mlxtend)       0.0722     0.0038
+
+======================================================================
+SKEMA: split70  (split70_clean.csv)
+======================================================================
+Transaksi: 3862 | Item unik: 83 | Rata-rata ukuran keranjang: 2.696
+
+HASIL GRID SEARCH:
+  min_support  min_confidence  min_count_transaksi  n_frequent_itemset  n_aturan  rata2_confidence  rata2_lift  maks_lift  n_aturan_A  n_aturan_B  retensi_internal
+       0.005             0.2                   20                 179        29             0.432       2.056     11.626          32          59             0.281
+       0.005             0.3                   20                 179        18             0.547       1.318      3.592          16          34             0.250
+       0.005             0.4                   20                 179        13             0.621       1.145      1.346          12          26             0.250
+       0.005             0.5                   20                 179        10             0.681       1.133      1.346          11          20             0.273
+       0.010             0.2                   39                  98        12             0.387       1.168      1.541          11          26             0.455
+       0.010             0.3                   39                  98         6             0.533       1.199      1.541           8          13             0.250
+       0.010             0.4                   39                  98         3             0.706       1.174      1.346           6           9             0.167
+       0.010             0.5                   39                  98         3             0.706       1.174      1.346           5           5             0.200
+       0.020             0.2                   78                  48         5             0.436       1.121      1.204           6          11             0.333
+       0.020             0.3                   78                  48         3             0.557       1.066      1.137           5           5             0.200
+       0.020             0.4                   78                  48         2             0.654       1.088      1.137           3           3             0.000
+       0.020             0.5                   78                  48         2             0.654       1.088      1.137           3           3             0.000
+       0.030             0.2                  116                  36         4             0.481       1.101      1.204           3           7             0.333
+       0.030             0.3                  116                  36         3             0.557       1.066      1.137           3           4             0.333
+       0.030             0.4                  116                  36         2             0.654       1.088      1.137           2           3             0.000
+       0.030             0.5                  116                  36         2             0.654       1.088      1.137           2           3             0.000
+
+>>> PARAMETER TERPILIH: min_support=0.01, min_confidence=0.2, lift>1.0 (12 aturan, retensi internal 0.45)
+
+UJI KEBENARAN (scratch = Apriori = FP-Growth): SEMUA IDENTIK
+Aturan final identik (Apriori vs FP-Growth): True
+
+ATURAN FINAL (urut lift):
+      antecedents consequents  support  confidence   lift
+            Soup         Tea   0.0150      0.3277 1.5414
+Keeping It Local      Coffee   0.0132      0.8095 1.3458
+           Scone         Tea   0.0132      0.2713 1.2761
+            Cake         Tea   0.0368      0.2559 1.2036
+        Sandwich         Tea   0.0259      0.2558 1.2031
+           Toast      Coffee   0.0342      0.6839 1.1371
+    Scandinavian       Bread   0.0135      0.3910 1.1070
+           Toast         Tea   0.0117      0.2332 1.0968
+       Medialuna      Coffee   0.0733      0.6247 1.0386
+         Cookies         Tea   0.0176      0.2208 1.0385
+          Pastry       Bread   0.0500      0.3614 1.0233
+           Juice         Tea   0.0117      0.2133 1.0032
+
+RINGKASAN PARAMETER TERPILIH:
+    skema  n_transaksi  min_support  min_confidence  n_aturan  retensi_internal
+periode1         2227         0.01             0.2        13             0.261
+ split70         3862         0.01             0.2        12             0.455
