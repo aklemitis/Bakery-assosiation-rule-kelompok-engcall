@@ -1,0 +1,17 @@
+min_support,min_confidence,n_frequent_itemset,n_aturan,itemset_identik,support_identik,aturan_identik
+0.005,0.2,179,29,True,True,True
+0.005,0.3,179,18,True,True,True
+0.005,0.4,179,13,True,True,True
+0.005,0.5,179,10,True,True,True
+0.01,0.2,98,12,True,True,True
+0.01,0.3,98,6,True,True,True
+0.01,0.4,98,3,True,True,True
+0.01,0.5,98,3,True,True,True
+0.02,0.2,48,5,True,True,True
+0.02,0.3,48,3,True,True,True
+0.02,0.4,48,2,True,True,True
+0.02,0.5,48,2,True,True,True
+0.03,0.2,36,4,True,True,True
+0.03,0.3,36,3,True,True,True
+0.03,0.4,36,2,True,True,True
+0.03,0.5,36,2,True,True,True
