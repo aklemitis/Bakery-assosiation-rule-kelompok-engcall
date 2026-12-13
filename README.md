@@ -55,7 +55,7 @@ Dataset tidak memuat identitas pribadi. Berkas mentah ada di folder `data/raw/` 
 | `weekday_weekend` | Penanda hari kerja atau akhir pekan |
 
 ## Struktur Repositori
-
+```text
 .
 ├── .gitignore
 ├── README.md
@@ -82,45 +82,58 @@ Dataset tidak memuat identitas pribadi. Berkas mentah ada di folder `data/raw/` 
 │   ├── preprocessing/                      # Dokumentasi tangkapan layar preprocessing
 │   └── modeling/                           # Grafik perbandingan komputasi & evaluasi
 └── reports/                                # Proposal, laporan akhir, dan lampiran
-
+```
+---
 ## Cara Menjalankan
 
 Disarankan menggunakan **Python 3.10** atau versi lebih baru.
 
 1. Clone repositori dan masuk ke foldernya:
 
+   ```bash
    git clone https://github.com/aklemitis/Bakery-assosiation-rule-kelompok-engcall
    cd Bakery-assosiation-rule-kelompok-engcall
+   ```
 
 2. (Opsional) Buat virtual environment:
 
+   ```bash
    python -m venv .venv
    # Windows:
    .venv\Scripts\activate
    # Linux/macOS:
    source .venv/bin/activate
+   ```
 
 3. Pasang dependensi:
 
+   ```bash
    pip install -r requirements.txt
+   ```
 
 4. Jalankan tahapan analisis **secara berurutan**:
 
-   * **Eksplorasi Data (EDA):**
+   - **Eksplorasi Data (EDA):**
+     ```bash
      jupyter notebook notebooks/eda/01_eda.ipynb
+     ```
 
-   * **Pra-pemrosesan Data:**
+   - **Pra-pemrosesan Data:**
      Buka berkas `notebooks/preprocessing/prapemrosesan_bakery_sales.ows` menggunakan **Orange Data Mining** (yang memuat widget *Python Script* dari `script_hapus_duplikat.py`) untuk menghasilkan dataset bersih di `data/processed/`.
 
-   * **Pemodelan, Evaluasi Stabilitas, & Pengujian Komputasi:**
+   - **Pemodelan, Evaluasi Stabilitas, & Pengujian Komputasi:**
+     ```bash
      python notebooks/modeling/apriori_fpgrowth_pjbl.py
      python notebooks/modeling/cek_memori.py
+     ```
 
    Seluruh proses memakai `random_state=42` agar hasil dapat direproduksi.
 
 5. Jalankan aplikasi Streamlit:
 
+   ```bash
    streamlit run aplikasi/app.py
+   ```
 
 ## Alur Pengerjaan
 
@@ -134,7 +147,7 @@ Disarankan menggunakan **Python 3.10** atau versi lebih baru.
 ## Pembagian Tugas
 
 | Anggota | Tugas |
-|---|---|
+| :--- | :--- |
 | 1 (Ketua) | EDA dan visualisasi, repositori dan dokumentasi, koordinasi dengan dosen, Bab Pendahuluan dan Bab Deskripsi dan EDA, lampiran pernyataan AI, pengumpulan |
 | 2 | Pra-pemrosesan, pembagian periode, data dictionary, Bab Metodologi, kesimpulan dan saran, daftar pustaka, penyatuan laporan |
 | 3 | Implementasi Apriori dan FP-Growth, penyetelan parameter, perbandingan waktu, landasan teori dan hasil Apriori dan FP-Growth |
@@ -142,11 +155,10 @@ Disarankan menggunakan **Python 3.10** atau versi lebih baru.
 
 ## Alur Kerja Git
 
-* `main` hanya berisi hasil yang sudah digabung dan dicek ketua.
-* Setiap anggota bekerja di branch sendiri (contoh: `nama/tugas`) dan menggabungkannya lewat Pull Request.
-* Setiap anggota melakukan commit atas akun GitHub masing-masing.
+- `main` hanya berisi hasil yang sudah digabung dan dicek ketua.
+- Setiap anggota bekerja di branch sendiri (contoh: `nama/tugas`) dan menggabungkannya lewat Pull Request.
+- Setiap anggota melakukan commit atas akun GitHub masing-masing.
 
 ## Penggunaan AI
 
-Penggunaan AI Generatif dalam proyek ini dideklarasikan pada Lembar Pernyataan
-Penggunaan AI yang dilampirkan di laporan.
+Penggunaan AI Generatif dalam proyek ini dideklarasikan pada Lembar Pernyataan Penggunaan AI yang dilampirkan di laporan.
